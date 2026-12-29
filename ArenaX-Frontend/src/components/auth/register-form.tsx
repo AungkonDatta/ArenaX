@@ -8,6 +8,7 @@ import { fieldErrors, registerSchema } from '@/lib/validation';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/field';
+import { PasswordInput } from '@/components/ui/password-input';
 
 const empty = { name: '', email: '', password: '', studentId: '', inGameName: '' };
 
@@ -49,10 +50,9 @@ export function RegisterForm() {
       </div>
       <Input label="Full name" name="name" autoComplete="name" placeholder="Ahsan Habib" icon={<User className="h-[18px] w-[18px]" />} value={values.name} error={errors.name} onChange={(event) => set('name', event.target.value)} />
       <Input label="Email" name="email" type="email" autoComplete="email" placeholder="you@example.com" icon={<Mail className="h-[18px] w-[18px]" />} value={values.email} error={errors.email} onChange={(event) => set('email', event.target.value)} />
-      <Input
+      <PasswordInput
         label="Password"
         name="password"
-        type="password"
         autoComplete="new-password"
         placeholder="At least 6 characters"
         icon={<Lock className="h-[18px] w-[18px]" />}

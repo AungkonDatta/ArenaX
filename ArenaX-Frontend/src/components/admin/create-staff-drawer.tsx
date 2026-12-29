@@ -9,6 +9,7 @@ import { Alert } from '@/components/ui/alert';
 import { RoleBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/field';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Drawer } from '@/components/ui/modal';
 import { useToast } from '@/components/ui/toast';
 
@@ -59,10 +60,9 @@ export function CreateStaffButton() {
         <form onSubmit={submit} noValidate className="flex h-full flex-col gap-5">
           <Input label="Full name" name="name" icon={<User className="h-[18px] w-[18px]" />} placeholder="Gaming Club AIUB" value={values.name} error={errors.name} onChange={(event) => setValues({ ...values, name: event.target.value })} />
           <Input label="Email" name="email" type="email" icon={<Mail className="h-[18px] w-[18px]" />} placeholder="club@arenax.local" value={values.email} error={errors.email} onChange={(event) => setValues({ ...values, email: event.target.value })} />
-          <Input
+          <PasswordInput
             label="Temporary password"
             name="password"
-            type="password"
             icon={<Lock className="h-[18px] w-[18px]" />}
             value={values.password}
             error={errors.password}

@@ -31,10 +31,11 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   note?: string;
   icon?: React.ReactNode;
+  trailing?: React.ReactNode;
   wrapClassName?: string;
 }
 
-export function Input({ label, error, note, icon, wrapClassName, className, id, ...props }: InputProps) {
+export function Input({ label, error, note, icon, trailing, wrapClassName, className, id, ...props }: InputProps) {
   const inputId = id ?? props.name;
   return (
     <FieldWrap label={label} htmlFor={inputId} error={error} note={note} className={wrapClassName}>
@@ -42,10 +43,11 @@ export function Input({ label, error, note, icon, wrapClassName, className, id, 
         {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">{icon}</span>}
         <input
           id={inputId}
-          className={cn(control, 'h-[46px] px-3.5', icon ? 'pl-11' : '', error ? 'border-red' : 'border-line', className)}
+          className={cn(control, 'h-[46px] px-3.5', icon ? 'pl-11' : '', trailing ? 'pr-12' : '', error ? 'border-red' : 'border-line', className)}
           aria-invalid={Boolean(error)}
           {...props}
         />
+        {trailing && <span className="absolute right-1.5 top-1/2 -translate-y-1/2">{trailing}</span>}
       </div>
     </FieldWrap>
   );

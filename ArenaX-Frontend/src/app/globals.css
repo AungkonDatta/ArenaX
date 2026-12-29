@@ -45,3 +45,8 @@ input[type='datetime-local']::-webkit-calendar-picker-indicator {
     color: transparent;
   }
 }
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}

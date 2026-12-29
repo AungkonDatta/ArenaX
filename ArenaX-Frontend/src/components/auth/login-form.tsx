@@ -8,6 +8,7 @@ import { fieldErrors, loginSchema } from '@/lib/validation';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/field';
+import { PasswordInput } from '@/components/ui/password-input';
 
 export function LoginForm({ next }: { next?: string }) {
   const [values, setValues] = useState({ email: '', password: '' });
@@ -52,10 +53,9 @@ export function LoginForm({ next }: { next?: string }) {
         error={errors.email}
         onChange={(event) => setValues({ ...values, email: event.target.value })}
       />
-      <Input
+      <PasswordInput
         label="Password"
         name="password"
-        type="password"
         autoComplete="current-password"
         placeholder="Your password"
         icon={<Lock className="h-[18px] w-[18px]" />}
