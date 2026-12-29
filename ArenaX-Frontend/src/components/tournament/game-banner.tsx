@@ -13,6 +13,25 @@ export function GameBanner({ game, className, textClass = 'text-[64px]' }: { gam
   );
 }
 
+const HERO_STRIPES = [700, 810, 920, 1030, 1140, 1250, 1360];
+
+export function GameHeroBanner({ game }: { game: string }) {
+  const [from, to] = gameGradient(game);
+  return (
+    <div className="absolute inset-0 overflow-hidden" style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}>
+      <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_10%,rgba(255,255,255,0.22),transparent_100%)]" />
+      <svg aria-hidden="true" className="absolute inset-0 h-full w-full fill-white/[0.04]" viewBox="0 0 1440 280" preserveAspectRatio="none">
+        {HERO_STRIPES.map((x) => (
+          <path key={x} d={`M${x} 0h60L${x - 100} 280h-60Z`} />
+        ))}
+      </svg>
+      <span className="absolute -bottom-[5px] right-4 text-[120px] font-black leading-none tracking-[-0.04em] text-white/10 sm:right-[60px] sm:text-[200px]">
+        {gameShort(game)}
+      </span>
+    </div>
+  );
+}
+
 export function GameIcon({ game, size = 40 }: { game: string; size?: number }) {
   const [from, to] = gameGradient(game);
   return (

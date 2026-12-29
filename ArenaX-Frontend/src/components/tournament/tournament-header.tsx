@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { formatLabel, formatPrize } from '@/lib/format';
 import type { Tournament } from '@/lib/types';
 import { TournamentStatusBadge } from '@/components/ui/badge';
-import { GameBanner } from './game-banner';
+import { GameHeroBanner } from './game-banner';
 import { dateLine } from './tournament-card';
 
 export type DetailTab = 'overview' | 'bracket' | 'standings';
@@ -25,8 +25,8 @@ export function TournamentHeader({ tournament, tab, teamCount }: { tournament: T
   return (
     <div>
       <div className="relative h-[280px]">
-        <GameBanner game={tournament.game.name} className="absolute inset-0" textClass="text-[120px] sm:text-[200px] bottom-0" />
-        <div className="absolute inset-x-0 bottom-0 h-[130px] bg-gradient-to-b from-transparent to-bg" />
+        <GameHeroBanner game={tournament.game.name} />
+        <div className="absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-b from-transparent to-bg" />
         <div className="relative mx-auto flex h-full max-w-page flex-col px-4 pb-6 pt-8 sm:px-6 lg:px-0">
           <p className="text-[13px] font-medium text-white/75">
             <Link href="/tournaments" className="hover:text-white">
